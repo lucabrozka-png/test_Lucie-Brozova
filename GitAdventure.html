@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Git Authentication Adventure</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #1e1e1e;
+            color: #4af626;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        #game-container {
+            background-color: #000000;
+            border: 2px solid #333;
+            border-radius: 5px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 0 20px rgba(74, 246, 38, 0.2);
+            text-align: left;
+        }
+        h1 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        #story-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 150px;
+        }
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        button {
+            background-color: #333;
+            border: 1px solid #4af626;
+            border-radius: 3px;
+            padding: 10px 15px;
+            font-size: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            color: #4af626;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            text-align: left;
+        }
+        button:hover {
+            background-color: #4af626;
+            color: #000;
+        }
+        .error {
+            color: #ff5555;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <h1 id="chapter-title">The Great Git Authentication Adventure</h1>
+        <div id="story-text"></div>
+        <div class="buttons-container" id="choices"></div>
+    </div>
+
+    <script>
+        const storyTextEl = document.getElementById('story-text');
+        const choicesEl = document.getElementById('choices');
+        const chapterTitleEl = document.getElementById('chapter-title');
+
+        function updateScreen(title, textLines, choices) {
+            chapterTitleEl.innerText = title;
+            storyTextEl.innerHTML = textLines.map(line => `<p>${line}</p>`).join('');
+            choicesEl.innerHTML = '';
+
+            choices.forEach((choice, index) => {
+                const button = document.createElement('button');
+                button.innerText = `> ${choice.text}`;
+                button.onclick = choice.action;
+                choicesEl.appendChild(button);
+            });
+        }
+
+        function start() {
+            updateScreen("=== The Great Git Authentication Adventure ===", 
+                [
+                    "You are a junior developer on your first day.",
+                    "Your boss wants you to push your changes to GitHub."
+                ], 
+                [
+                    { text: "Start the day", action: stage1 }
+                ]
+            );
+        }
+
+        function stage1() {
+            updateScreen("--- STAGE 1: The Missing Tool ---",
+                [
+                    "> git push",
+                    "<span class='error'>Error: 'git' is not recognized as an internal or external command.</span>",
+                    "<br>What do you do?"
+                ],
+                [
+                    { text: "Cry in the bathroom", action: () => gameOver("You cried for 3 hours. You were fired.") },
+                    { text: "Go to git-scm.com and install Git", action: installGit },
+                    { text: "Ask a senior developer to do it for you", action: () => gameOver("The senior developer sighed, told you to read the docs, and ignored you. You failed.") }
+                ]
+            );
+        }
+
+        function installGit() {
+            updateScreen("--- Good job! ---",
+                [
+                    "You downloaded and clicked 'Next' 15 times.",
+                    "Git is now installed."
+                ],
+                [
+                    { text: "Continue to Stage 2", action: stage2 }
+                ]
+            );
+        }
+
+        function stage2() {
+            updateScreen("--- STAGE 2: The Push ---",
+                [
+                    "> git push",
+                    "Username for 'https://github.com': developer123",
+                    "Password for 'https://developer123@github.com': ********",
+                    "<span class='error'>remote: Support for password authentication was removed. Please use a personal access token instead.</span>",
+                    "<span class='error'>fatal: Authentication failed for 'https://github.com/company/project.git/'</span>",
+                    "<br>What do you do?"
+                ],
+                [
+                    { text: "Try the password again, but type it harder", action: () => gameOver("GitHub servers felt your aggressive typing but still rejected you. Access denied.") },
+                    { text: "Generate an SSH Key instead", action: sshWin },
+                    { text: "Go to GitHub Developer Settings and create a Personal Access Token (PAT)", action: patWin }
+                ]
+            );
+        }
+
+        function sshWin() {
+            updateScreen("--- SUCCESS! ---",
+                [
+                    "You generate an SSH key using 'ssh-keygen'.",
+                    "You copy the public key and add it to GitHub.",
+                    "You change the remote URL to git@github.com...",
+                    "<br>Writing objects: 100% (3/3), 285 bytes | 285.00 KiB/s, done.",
+                    "Total 3 (delta 0), reused 0 (delta 0)",
+                    "To github.com:company/project.git",
+                    "   1234abc..6789def  main -> main",
+                    "<br>You did it! The code is pushed via SSH. Your job is safe."
+                ],
+                [
+                    { text: "Play Again", action: start }
+                ]
+            );
+        }
+
+        function patWin() {
+            updateScreen("--- SUCCESS! ---",
+                [
+                    "You navigate the maze of GitHub settings, generate a PAT, and save it securely.",
+                    "You paste the PAT into the password prompt.",
+                    "<br>Writing objects: 100% (3/3), 285 bytes | 285.00 KiB/s, done.",
+                    "Total 3 (delta 0), reused 0 (delta 0)",
+                    "To https://github.com/company/project.git",
+                    "   1234abc..6789def  main -> main",
+                    "<br>You did it! The code is pushed via PAT. Your job is safe."
+                ],
+                [
+                    { text: "Play Again", action: start }
+                ]
+            );
+        }
+
+        function gameOver(reason) {
+            updateScreen("=== GAME OVER ===",
+                [
+                    reason,
+                    "<br>Try again next time."
+                ],
+                [
+                    { text: "Try Again", action: start }
+                ]
+            );
+        }
+
+        // Initialize the game
+        start();
+    </script>
+</body>
+</html>

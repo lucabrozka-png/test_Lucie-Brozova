@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Magical Unicorn Meadow</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #e1bee7);
+            color: #4a148c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        #game-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #d81b60;
+            margin-top: 0;
+        }
+
+        #story-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 100px;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            background-color: #ce93d8;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #ba68c8;
+            transform: scale(1.02);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game-container">
+        <h1 id="chapter-title">The Magical Unicorn Meadow</h1>
+        <div id="story-text"></div>
+        <div class="buttons-container" id="choices"></div>
+    </div>
+
+    <script>
+        const storyTextEl = document.getElementById('story-text');
+        const choicesEl = document.getElementById('choices');
+        const chapterTitleEl = document.getElementById('chapter-title');
+
+        function updateScreen(title, textLines, choices) {
+            chapterTitleEl.innerText = title;
+            storyTextEl.innerHTML = textLines.map(line => `<p>${line}</p>`).join('');
+            choicesEl.innerHTML = '';
+
+            choices.forEach(choice => {
+                const button = document.createElement('button');
+                button.innerText = choice.text;
+                button.onclick = choice.action;
+                choicesEl.appendChild(button);
+            });
+        }
+
+        function start() {
+            updateScreen("=== The Magical Unicorn Meadow - Expanded Edition ===",
+                [
+                    "You and your friends are playing in the sunny meadow.",
+                    "Suddenly, a sparkly rainbow appears right in front of you!"
+                ],
+                [
+                    { text: "Start the adventure", action: meadow }
+                ]
+            );
+        }
+
+        function meadow() {
+            updateScreen("--- The Sparkly Rainbow ---",
+                [
+                    "Out of the rainbow steps a friendly white unicorn with a silver horn!",
+                    "It neighs happily and trots over to you and your friends.",
+                    "What do you do?"
+                ],
+                [
+                    { text: "Try to pet the unicorn", action: petUnicorn },
+                    { text: "Offer the unicorn an apple", action: feedApple },
+                    { text: "Look for something else magical", action: fairyVillage }
+                ]
+            );
+        }
+
+        function fairyVillage() {
+            updateScreen("--- The Tiny Oak Door ---",
+                [
+                    "You open the tiny door and peek inside. It's a fairy village!",
+                    "Tiny glowing fairies are flying around miniature mushroom houses.",
+                    "A fairy with green wings flies up to your nose.",
+                    "What do you do?"
+                ],
+                [
+                    { text: "Offer the fairy a shiny button", action: () => fairyWin("The Honorary Fairy", "The fairy gasps and takes the shiny button.<br>In return, she sprinkles you with glittering fairy dust!<br>You float up into the air and spend the afternoon flying with the fairies.") },
+                    { text: "Ask the fairy to teach you to fly", action: () => fairyWin("The Clumsy Floater", "The fairy giggles and sprinkles you with flying dust!<br>But she forgot to teach you how to steer, so you gently float back home.") }
+                ]
+            );
+        }
+
+        function petUnicorn() {
+            updateScreen("--- Soft as Sugar ---",
+                [
+                    "You reach out your hand slowly. The unicorn nuzzles your hand!",
+                    "Its mane feels like soft spun sugar."
+                ],
+                [
+                    { text: "Continue", action: rideOptions }
+                ]
+            );
+        }
+
+        function feedApple() {
+            updateScreen("--- Yummy Apple ---",
+                [
+                    "The unicorn happily chomps on the apple! CRUNCH CRUNCH.",
+                    "It clearly loves the treat and bows its head to you."
+                ],
+                [
+                    { text: "Continue", action: rideOptions }
+                ]
+            );
+        }
+
+        function rideOptions() {
+            updateScreen("--- A Magical Ride ---",
+                [
+                    "The unicorn kneels down, offering you a ride.",
+                    "Your friends are cheering!",
+                    "Where do you want to fly with the unicorn?"
+                ],
+                [
+                    { text: "Up into the fluffy pink clouds", action: () => win("The Cloud Bouncer", "You hold on tight as the unicorn gallops up into the sky!<br>You bounce around on cotton-candy clouds with your friends.") },
+                    { text: "Over the Candy Mountain", action: () => win("The Candy Explorer", "The unicorn flies you to Candy Mountain!<br>You slide down a waterfall made of lemonade and eat chocolate rocks.") },
+                    { text: "To the Volcanic peaks", action: dragonEncounter }
+                ]
+            );
+        }
+
+        function dragonEncounter() {
+            updateScreen("--- The Marshmallow Dragon ---",
+                [
+                    "You land near a gentle volcano. It smells like graham crackers here!",
+                    "A plump, green scaly dragon with big sleepy eyes waddles out of a cave.",
+                    "He breathes a tiny puff of fire and roasts a giant marshmallow.",
+                    "What do you do?"
+                ],
+                [
+                    { text: "Ask for a toasted marshmallow", action: () => win("The Dragon's Snack Buddy", "The dragon happily shares his gooey, warm marshmallow with you.<br>It tastes like the best s'more you've ever had!") },
+                    { text: "Roast your own treat in his fire", action: () => win("The Marshmallow Master", "The dragon softly blows a gentle warm breath, perfectly toasting a cracker for you.<br>You eat it and it gives you a warm, fuzzy feeling all over.") }
+                ]
+            );
+        }
+
+        function fairyWin(title, message) {
+            updateScreen("=== SUCCESS ===",
+                [
+                    message,
+                    `<strong>You earned the title: ${title}!</strong>`,
+                    "After a long day of playing, it's time to head home.",
+                    "Thanks for playing!"
+                ],
+                [
+                    { text: "Play Again", action: start }
+                ]
+            );
+        }
+
+        function win(title, message) {
+            updateScreen("=== SUCCESS ===",
+                [
+                    message,
+                    `<strong>You earned the title: ${title}!</strong>`,
+                    "After a long day of playing, the unicorn brings you safely back home.",
+                    "You wave goodbye to all your magical friends.",
+                    "Thanks for playing!"
+                ],
+                [
+                    { text: "Play Again", action: start }
+                ]
+            );
+        }
+
+        // Initialize the game
+        start();
+    </script>
+</body>
+
+</html>
